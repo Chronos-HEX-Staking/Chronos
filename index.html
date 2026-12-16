@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- PNG listed first — wallet extensions (Internet Money, MetaMask, etc.) scrape
+         <link rel="icon"> for their connect/switch-chain popups and just grab the
+         first one in document order, which was picking up the hex-favicon.svg
+         (the browser tab icon) instead of the actual Chronos logo. -->
+    <link rel="icon" type="image/png" href="/chronos-logo.png" />
+    <link rel="icon" type="image/svg+xml" href="/hex-favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Chronos - Stake HEX, Claim Hedron, Earn Rewards. Multi-chain DeFi protocol." />
+    <meta name="theme-color" content="#0a0a1a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Chronos" />
+    <!-- Open Graph — the other common source wallet popups read dApp name/icon from -->
+    <meta property="og:title" content="Chronos" />
+    <meta property="og:site_name" content="Chronos" />
+    <meta property="og:description" content="Stake HEX, mint Hedron, and claim COM rewards on Ethereum & Pulsechain." />
+    <meta property="og:image" content="https://chronosvault.finance/chronos-logo.png" />
+    <meta property="og:url" content="https://chronosvault.finance" />
+    <!-- Clickjacking protection is enforced via real HTTP headers in dist/_headers —
+         X-Frame-Options and frame-ancestors can't be delivered via <meta>, browsers
+         ignore them there and log console errors, so they're omitted here. -->
+    <title>Chronos - HEX Staking & Hedron Protocol</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

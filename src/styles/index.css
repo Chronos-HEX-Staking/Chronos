@@ -1,0 +1,466 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pink:        #ff1c8e;
+  --pink-glow:   rgba(255, 28, 142, 0.35);
+  --orange:      #ff6a00;
+  --purple:      #9b3dff;
+  --purple-dark: #1a0a3e;
+  --green:       #39e03a;
+  --bg:          #060611;
+  --card:        #0b0b1a;
+  --card-border: rgba(255, 28, 142, 0.22);
+  --text:        #ffffff;
+  --text2:       #b0b0cc;
+  --text3:       #505070;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-smooth: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden; /* prevent horizontal scroll on any screen size */
+}
+
+/* ── Cards ─────────────────────────────────── */
+.hex-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+
+.hex-card-purple {
+  background: linear-gradient(135deg, #160830 0%, #2a0a58 100%);
+  border: 1px solid rgba(155, 61, 255, 0.4);
+  border-radius: 8px;
+}
+
+/* Featured card: bold pink→orange gradient border + glow (Stake form) */
+.hex-card-featured {
+  border: 3px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(135deg, var(--pink), var(--orange)) border-box;
+  box-shadow: 0 0 24px var(--pink-glow);
+}
+
+/* ── Text ───────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(90deg, #ff1c8e, #ff8c1a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hex-label {
+  color: var(--pink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Inputs ─────────────────────────────────── */
+.hex-input {
+  background: #0d0d20;
+  border: 1px solid rgba(255, 28, 142, 0.35);
+  border-radius: 6px;
+  color: #fff;
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 28px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.15s;
+}
+.hex-input:focus {
+  outline: none;
+  border-color: var(--pink);
+  box-shadow: 0 0 0 2px var(--pink-glow);
+}
+.hex-input::placeholder { color: var(--text3); }
+
+.hex-input-sm {
+  background: #0d0d20;
+  border: 1px solid rgba(255, 28, 142, 0.35);
+  border-radius: 6px;
+  color: #fff;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.15s;
+}
+.hex-input-sm:focus {
+  outline: none;
+  border-color: var(--pink);
+}
+
+/* ── Buttons ────────────────────────────────── */
+.btn-stake {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(90deg, #ff6a00, #ff1c8e);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: opacity 0.15s, box-shadow 0.15s;
+  text-transform: uppercase;
+}
+.btn-stake:hover:not(:disabled) {
+  opacity: 0.92;
+  box-shadow: 0 0 20px rgba(255, 108, 0, 0.4);
+}
+.btn-stake:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.btn-max {
+  padding: 4px 12px;
+  border: 1px solid var(--pink);
+  background: none;
+  border-radius: 4px;
+  color: var(--pink);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: background 0.15s;
+}
+.btn-max:hover { background: rgba(255, 28, 142, 0.15); }
+
+.btn-ghost-pink {
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 28, 142, 0.4);
+  background: rgba(255, 28, 142, 0.08);
+  border-radius: 4px;
+  color: var(--pink);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-ghost-pink:hover { background: rgba(255, 28, 142, 0.2); }
+
+/* Claim buttons — border and text colors taken from each token's logo, and
+   disabled ones stay full strength so they keep matching it */
+.btn-claim-hdrn,
+.btn-claim-com,
+.btn-end-stake {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: transparent;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-claim-hdrn img,
+.btn-claim-com img,
+.btn-end-stake img { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
+.btn-claim-hdrn { border: 1px solid #57b4f3; color: #ffffff; }
+.btn-claim-hdrn:hover:not(:disabled) { background: rgba(87, 180, 243, 0.15); }
+.btn-claim-com { border: 1px solid #ff2695; color: #ffb413; }
+.btn-claim-com:hover:not(:disabled) { background: rgba(255, 38, 149, 0.15); }
+.btn-end-stake { border: 1px solid #fe01fa; color: #ffdb01; }
+.btn-end-stake:hover:not(:disabled) { background: rgba(254, 1, 250, 0.15); }
+.btn-claim-hdrn:disabled,
+.btn-claim-com:disabled,
+.btn-end-stake:disabled { cursor: not-allowed; }
+
+/* ── Glassmorphism (WalletConnect landing) ───── */
+.card-glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+}
+
+/* ── Table ──────────────────────────────────── */
+.hex-table { width: 100%; border-collapse: collapse; }
+
+.hex-table th {
+  color: var(--text3);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 28, 142, 0.2);
+  white-space: nowrap;
+}
+
+.hex-table td {
+  padding: 12px 14px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  vertical-align: middle;
+}
+
+.hex-table tbody tr:hover td { background: rgba(255, 28, 142, 0.04); }
+
+/* ── Progress bar ───────────────────────────── */
+.progress-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 2px;
+}
+
+/* ── Badges ─────────────────────────────────── */
+.badge-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(57, 224, 58, 0.12);
+  color: var(--green);
+  border: 1px solid rgba(57, 224, 58, 0.3);
+}
+.badge-mature {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 106, 0, 0.15);
+  color: #ff9a4a;
+  border: 1px solid rgba(255, 106, 0, 0.35);
+}
+
+/* ── Header overrides ───────────────────────── */
+header {
+  background: rgba(6, 6, 17, 0.9) !important;
+  border-bottom: 1px solid var(--card-border) !important;
+  backdrop-filter: blur(16px);
+}
+
+/* ── Animations ─────────────────────────────── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.animate-slideIn { animation: slideIn 0.25s ease-out; }
+.animate-fadeIn  { animation: fadeIn  0.25s ease-out; }
+
+/* ── WalletConnect modal ────────────────────── */
+.animate-slideIn { animation: slideIn 0.25s ease-out; }
+
+/* ── Scrollbar ──────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: rgba(255, 28, 142, 0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 28, 142, 0.5); }
+
+/* ── Mobile stake cards (replaces table on small screens) ── */
+.stake-card-mobile {
+  display: none;
+}
+
+/* ── Mobile overrides ───────────────────────── */
+@media (max-width: 640px) {
+  /* Larger touch targets */
+  .btn-stake { padding: 16px; font-size: 15px; min-height: 52px; }
+  .btn-end-stake { padding: 10px 14px; font-size: 12px; min-height: 44px; }
+  .btn-claim-hdrn, .btn-claim-com { padding: 10px 14px; font-size: 12px; min-height: 44px; }
+  .btn-max { padding: 8px 14px; font-size: 12px; min-height: 38px; }
+  .btn-ghost-pink { padding: 10px 16px; font-size: 13px; min-height: 44px; }
+
+  /* Inputs easier to tap */
+  .hex-input { font-size: 20px; padding: 12px 14px; }
+  .hex-input-sm { font-size: 16px; padding: 12px 14px; }
+
+  /* Cards full width with tighter padding */
+  .hex-card, .hex-card-purple { border-radius: 10px; }
+
+  /* Table → cards on mobile — no horizontal scroll */
+  .hex-table-wrap { overflow-x: hidden !important; }
+  .hex-table-wrap table,
+  .hex-table-wrap thead,
+  .hex-table-wrap tbody,
+  .hex-table-wrap th,
+  .hex-table-wrap td,
+  .hex-table-wrap tr { display: block; width: 100%; }
+  .hex-table-wrap thead { display: none; }
+  .hex-table-wrap tbody tr {
+    margin: 10px 0;
+    padding: 12px 14px;
+    background: rgba(255,28,142,0.04);
+    border: 1px solid rgba(255,28,142,0.12);
+    border-radius: 10px;
+  }
+  .hex-table-wrap td {
+    padding: 5px 0;
+    border: none;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hex-table-wrap td::before {
+    content: attr(data-label);
+    color: var(--text3);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+  }
+  /* Let long values wrap instead of overflow */
+  .hex-table-wrap td > * { max-width: 60%; text-align: right; }
+
+  /* Page padding */
+  .page-mobile-pad { padding: 12px !important; }
+
+  /* Calendar dropdown — full width, no overflow */
+  .calendar-dropdown {
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    width: calc(100vw - 32px) !important;
+    max-width: 320px !important;
+  }
+
+  /* Prevent iOS Safari from auto-zooming inputs (font-size must be ≥16px) */
+  .hex-input-sm,
+  .input-field,
+  input, select, textarea { font-size: 16px !important; }
+
+  /* TSharesPanel — bigger tab buttons */
+  .tsharespanel-tabs button {
+    padding: 6px 8px !important;
+    font-size: 10px !important;
+    min-height: 36px !important;
+  }
+
+  /* Staking form — day info bar wraps */
+  .day-info-bar {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center !important;
+  }
+  .day-info-bar > div { min-width: 70px; }
+
+  /* Staking form — reduce title size */
+  .stake-title { font-size: 22px !important; }
+
+  /* Header logo */
+  .chronos-title { font-size: 1.3rem !important; }
+
+  /* Footer */
+  .footer-inner {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+  .footer-grid { gap: 1.25rem !important; }
+
+  /* Stake summary table */
+  .stake-summary-table td {
+    font-size: 12px !important;
+    padding: 4px 0 !important;
+  }
+
+  /* Staking balance row — wrap on narrow screens */
+  .stake-amount-header { flex-wrap: wrap; gap: 4px; }
+
+  /* Share price number */
+  .share-price-number { font-size: 16px !important; }
+
+  /* Donation address — break so it doesn't overflow */
+  .donation-address {
+    word-break: break-all !important;
+    font-size: 12px !important;
+  }
+  .donation-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  .donation-row button { width: 100% !important; }
+
+  /* Landing page — tighten spacing */
+  .landing-gap { gap: 1.25rem !important; }
+  .landing-right-card { padding: 1.25rem !important; }
+  .feature-tiles { gap: 0.5rem !important; }
+  .feature-tile { padding: 0.6rem !important; }
+}
+
+/* Hide T-Share chart on very small phones to save space */
+@media (max-width: 380px) {
+  .tshare-chart-wrap { display: none; }
+
+  /* Ultra-small: shrink stake input font */
+  .hex-input { font-size: 18px !important; }
+}
+
+/* Legacy compat — kept for WalletConnect + Header */
+.gradient-text {
+  background: linear-gradient(90deg, #ff1c8e, #ff8c1a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.btn-primary {
+  padding: 12px 24px;
+  background: linear-gradient(90deg, #ff6a00, #ff1c8e);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.btn-primary:hover { opacity: 0.9; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.input-field {
+  width: 100%;
+  padding: 10px 14px;
+  background: #0d0d20;
+  border: 1px solid rgba(255, 28, 142, 0.35);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+}
+.input-field:focus { outline: none; border-color: var(--pink); }
+.table-row { border-bottom: 1px solid rgba(255,255,255,0.05); }
+.table-row:hover { background: rgba(255, 28, 142, 0.04); }

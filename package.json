@@ -1,0 +1,42 @@
+{
+  "name": "chronos",
+  "version": "1.0.0",
+  "description": "Chronos - Client-only web app for native HEX staking and HDRN and COM claims on PulseChain and Ethereum",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Chronos-HEX-Staking/Chronos.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@web3modal/ethereum": "^2.7.1",
+    "@web3modal/react": "^2.7.1",
+    "ethers": "^6.7.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-icons": "^4.11.0",
+    "viem": "^1.21.4",
+    "wagmi": "^1.4.13",
+    "zustand": "^4.4.1"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@typescript-eslint/eslint-plugin": "^6.10.0",
+    "@typescript-eslint/parser": "^6.10.0",
+    "@vitejs/plugin-react": "^4.1.0",
+    "autoprefixer": "^10.4.16",
+    "eslint": "^8.51.0",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.3.0",
+    "typescript": "^5.3.0",
+    "vite": "^5.0.0",
+    "vite-plugin-pwa": "^1.3.0"
+  }
+}
