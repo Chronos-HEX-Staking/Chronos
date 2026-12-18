@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { FaHeart, FaCheckCircle, FaExternalLinkAlt, FaTimes, FaShieldAlt } from 'react-icons/fa'
+import { FaGithub, FaHeart, FaCheckCircle, FaExternalLinkAlt, FaTimes, FaShieldAlt } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
 import { NETWORKS } from '@/lib/web3'
 
@@ -227,6 +227,10 @@ function SecurityContent() {
         ))}
       </div>
       <h3 style={sectionHeading}>Verify it yourself</h3>
+      <p style={{ color: 'var(--text2)', fontSize: 12, lineHeight: 1.6, margin: '0 0 10px' }}>
+        Chronos is open source. Read the code, rebuild it with Node 22, and compare the file fingerprints in HASHES.txt with this site:{' '}
+        <a href="https://github.com/chronos-hex-staking/chronos" target="_blank" rel="noreferrer" style={{ color: '#93c5fd' }}>github.com/chronos-hex-staking/chronos</a>
+      </p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 20 }}>
         {VERIFY_STEPS.map((v, i) => (
           <div key={i} style={{ padding: '12px 14px', borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}>
@@ -464,6 +468,12 @@ export default function Footer() {
 
           {/* Divider */}
           <div className="border-t border-white/10 pt-8">
+            <a href="https://github.com/chronos-hex-staking/chronos" target="_blank" rel="noreferrer"
+              className="text-gray-400 hover:text-white transition-colors text-sm"
+              style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, width: 'fit-content', margin: '0 auto 16px', padding: '4px 8px', minHeight: 44 }}>
+              <FaGithub style={{ fontSize: 26 }} aria-hidden="true" />
+              View the code on GitHub
+            </a>
             <p className="text-center text-sm text-gray-400 flex items-center justify-center gap-2">
               Made with <FaHeart className="text-red-500" /> by Chronos Team © {currentYear}
             </p>

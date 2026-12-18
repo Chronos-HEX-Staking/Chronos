@@ -109,11 +109,19 @@ done
 
 Every line should say `match`. `index.html` is left out of step 4 because the host may add its analytics script to it.
 
-The build was checked with Node 22 and npm 10. `npm ci` installs the exact package versions in `package-lock.json`, which is what makes the output repeatable.
+**Use Node 22.** It's pinned in `.nvmrc` and in `package.json` (`engines`). Other Node versions can produce slightly different files and file names, even from the same code. `npm ci` installs the exact package versions in `package-lock.json`.
+
+### Or compare the file fingerprints
+
+[`HASHES.txt`](HASHES.txt) lists the SHA-256 of every file in the build that's deployed to chronosvault.finance. It's updated with each release. After building as above:
+
+```bash
+cd dist && find . -type f | sort | xargs sha256sum | diff - <(grep -v '^#' ../HASHES.txt) && echo "All files match"
+```
 
 ## Run it locally
 
-You need Node.js 18 or newer.
+You need Node.js 22 (`nvm use` picks it up from `.nvmrc`).
 
 ```bash
 npm ci
