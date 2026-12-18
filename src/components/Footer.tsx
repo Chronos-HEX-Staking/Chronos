@@ -456,11 +456,16 @@ export default function Footer() {
             {/* Follow Us */}
             <div>
               <h4 className="font-semibold mb-3 text-sm">Follow Us</h4>
-              <div className="flex gap-4">
+              <div className="flex gap-6">
                 <a href="https://x.com/ChronosVault_" target="_blank" rel="noreferrer" aria-label="Chronos on X"
                   className="text-gray-400 hover:text-white transition-colors text-xl"
                   style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 44, height: 44, margin: '-12px' }}>
                   <FaXTwitter />
+                </a>
+                <a href="https://github.com/chronos-hex-staking/chronos" target="_blank" rel="noreferrer" aria-label="Chronos source code on GitHub"
+                  className="text-gray-400 hover:text-white transition-colors text-xl"
+                  style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 44, height: 44, margin: '-12px' }}>
+                  <FaGithub />
                 </a>
               </div>
             </div>
@@ -468,17 +473,18 @@ export default function Footer() {
 
           {/* Divider */}
           <div className="border-t border-white/10 pt-8">
-            <a href="https://github.com/chronos-hex-staking/chronos" target="_blank" rel="noreferrer"
-              className="text-gray-400 hover:text-white transition-colors text-sm"
-              style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, width: 'fit-content', margin: '0 auto 16px', padding: '4px 8px', minHeight: 44 }}>
-              <FaGithub style={{ fontSize: 26 }} aria-hidden="true" />
-              View the code on GitHub
-            </a>
             <p className="text-center text-sm text-gray-400 flex items-center justify-center gap-2">
               Made with <FaHeart className="text-red-500" /> by Chronos Team © {currentYear}
             </p>
             <p className="text-center text-xs text-gray-500 mt-2">
               Always DYOR. Not financial advice. Use at your own risk.
+            </p>
+            <p className="text-center text-xs text-gray-500 mt-2">
+              Open source ·{' '}
+              <a href="https://github.com/chronos-hex-staking/chronos" target="_blank" rel="noreferrer"
+                className="hover:text-white transition-colors" style={{ textDecoration: 'underline', textUnderlineOffset: 2, display: 'inline-block', padding: '10px 2px', margin: '-10px 0' }}>
+                View the code on GitHub
+              </a>
             </p>
           </div>
         </div>
